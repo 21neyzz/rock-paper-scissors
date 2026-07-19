@@ -21,3 +21,31 @@ function getComputerChoice() {
 
 }
 console.log(getComputerChoice());
+
+/*
+function getHumanChoice2() {
+    let choice = prompt("What's your choice ?");
+    let secondPartChoice = choice.substr(1).toLowerCase();
+    let firstPartChoice = choice.charAt(0).toUpperCase();
+    let formatedChoice = firstPartChoice + secondPartChoice;
+    return formatedChoice;
+}
+console.log(getHumanChoice2()); 
+*/
+
+function getHumanChoice() {
+    let choice = prompt("What's your choice ?").toLowerCase();
+    if (choice === "paper" || choice === "feuille") {
+        return "Paper";
+    }
+    else if (choice === "rock" || choice === "pierre") {
+        return "Rock";
+    }
+    else if (choice === "scissors" || choice === "ciseaux") {
+        return "Scissors";
+    }
+    else {
+        return "Not a valid choice.";
+    }
+}
+console.log(getHumanChoice());
