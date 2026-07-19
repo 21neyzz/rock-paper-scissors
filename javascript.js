@@ -1,9 +1,10 @@
-console.log("Hello, World!");
+console.log("Welcome to the Neyzz's Game..");
 
-// function identique a la variable randomNum 
+/*
 function randomNum() {
     return Math.random() * (3 - 0) + 0;
 }
+*/
 
 function getComputerChoice() {
 
@@ -20,18 +21,6 @@ function getComputerChoice() {
     }
 
 }
-console.log(getComputerChoice());
-
-/*
-function getHumanChoice2() {
-    let choice = prompt("What's your choice ?");
-    let secondPartChoice = choice.substr(1).toLowerCase();
-    let firstPartChoice = choice.charAt(0).toUpperCase();
-    let formatedChoice = firstPartChoice + secondPartChoice;
-    return formatedChoice;
-}
-console.log(getHumanChoice2()); 
-*/
 
 function getHumanChoice() {
     let choice = prompt("What's your choice ?").toLowerCase();
@@ -48,4 +37,50 @@ function getHumanChoice() {
         return "Not a valid choice.";
     }
 }
-console.log(getHumanChoice());
+
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+        return console.log("And it's a tie! Both played " + humanChoice + ".");
+    }
+    else if (humanChoice === "Paper") {
+        if (computerChoice === "Scissors") {
+            computerScore = ++computerScore;
+            return console.log(`You lose.. ${computerChoice} beats the ${humanChoice}.`);
+        }
+        else {
+            humanScore = ++humanScore;
+            return console.log(`You WIN! ${humanChoice} beats the ${computerChoice}.`);
+        }
+    }
+    else if (humanChoice === "Rock") {
+        if (computerChoice === "Paper") {
+            computerScore = ++computerScore;
+            return console.log(`You lose.. ${computerChoice} beats the ${humanChoice}.`);
+        }
+        else {
+            humanScore = ++humanScore;
+            return console.log(`You WIN! ${humanChoice} beats the ${computerChoice}.`);
+        }
+    }
+    else if (humanChoice === "Scissors") {
+        if (computerChoice === "Rock") {
+            computerScore = ++computerScore;
+            return console.log(`You lose.. ${computerChoice} beats the ${humanChoice}.`);
+        }
+        else {
+            humanScore = ++humanScore;
+            return console.log(`You WIN! ${humanChoice} beats the ${computerChoice}.`);
+        }
+    }
+}
+
+let humanScore = 0;
+let computerScore = 0;
+
+const humanChoice = getHumanChoice();
+console.log(humanChoice);
+
+const computerChoice = getComputerChoice();
+console.log(computerChoice);
+
+playRound(humanChoice, computerChoice);
