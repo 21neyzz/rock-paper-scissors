@@ -1,11 +1,5 @@
 console.log("Welcome to the Neyzz's Game..");
 
-/*
-function randomNum() {
-    return Math.random() * (3 - 0) + 0;
-}
-*/
-
 function getComputerChoice() {
 
     let randomNum = Math.random() * (3 - 0) + 0;
@@ -76,11 +70,46 @@ function playRound(humanChoice, computerChoice) {
 
 let humanScore = 0;
 let computerScore = 0;
+function score() {
+    return `You ${humanScore}-${computerScore} Computer`;
+}
 
-const humanChoice = getHumanChoice();
-console.log(humanChoice);
+let humanChoice = getHumanChoice();
+let computerChoice = getComputerChoice();
 
-const computerChoice = getComputerChoice();
-console.log(computerChoice);
+function playGame() {
+    playRound(humanChoice, computerChoice);
+    console.log(score());
 
-playRound(humanChoice, computerChoice);
+    humanChoice = getHumanChoice();
+    computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+    console.log(score());
+
+    humanChoice = getHumanChoice();
+    computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+    console.log(score());
+
+    humanChoice = getHumanChoice();
+    computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+    console.log(score());
+
+    humanChoice = getHumanChoice();
+    computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+    console.log(score());
+
+    if (humanScore > computerScore) {
+        return console.log("You WIN the Neyzz's game!");
+    }
+    else if (humanScore < computerScore) {
+        return console.log("You lose the Neyzz's game..");
+    }
+    else {
+        return console.log("Nobody wins, it was a great game.")
+    }
+}
+
+playGame();
