@@ -68,15 +68,17 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
+function capitalizeFirstLetter(str) {
+    return str.at(0).toUpperCase() + str.slice(1);
+}
+
 let humanScore = 0;
 let computerScore = 0;
 function score() {
     return `You ${humanScore}-${computerScore} Computer`;
 }
 
-let humanChoice = getHumanChoice();
-let computerChoice = getComputerChoice();
-
+/*
 function playGame() {
     playRound(humanChoice, computerChoice);
     console.log(score());
@@ -111,5 +113,15 @@ function playGame() {
         return console.log("Nobody wins, it was a great game.")
     }
 }
+*/
 
-playGame();
+const container = document.querySelector("#container");
+container.addEventListener("click", (event) => {
+    const humanChoice = capitalizeFirstLetter(event.target.id);
+    console.log(humanChoice);
+
+    const computerChoice = getComputerChoice();
+    console.log(computerChoice)
+
+    playRound(humanChoice, computerChoice);
+});
