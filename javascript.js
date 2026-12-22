@@ -34,36 +34,36 @@ function getHumanChoice() {
 
 function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
-        return console.log("And it's a tie! Both played " + humanChoice + ".");
+        return logs.textContent = `And it's a tie! Both played ${humanChoice}.`;
     }
     else if (humanChoice === "Paper") {
         if (computerChoice === "Scissors") {
             computerScore = ++computerScore;
-            return console.log(`You lose.. ${computerChoice} beats the ${humanChoice}.`);
+            return logs.textContent = `You lose.. ${computerChoice} beats the ${humanChoice}.`;
         }
         else {
             humanScore = ++humanScore;
-            return console.log(`You WIN! ${humanChoice} beats the ${computerChoice}.`);
+            return logs.textContent = `You WIN! ${humanChoice} beats the ${computerChoice}.`;
         }
     }
     else if (humanChoice === "Rock") {
         if (computerChoice === "Paper") {
             computerScore = ++computerScore;
-            return console.log(`You lose.. ${computerChoice} beats the ${humanChoice}.`);
+            return logs.textContent = `You lose.. ${computerChoice} beats the ${humanChoice}.`;
         }
         else {
             humanScore = ++humanScore;
-            return console.log(`You WIN! ${humanChoice} beats the ${computerChoice}.`);
+            return logs.textContent = `You WIN! ${humanChoice} beats the ${computerChoice}.`;
         }
     }
     else if (humanChoice === "Scissors") {
         if (computerChoice === "Rock") {
             computerScore = ++computerScore;
-            return console.log(`You lose.. ${computerChoice} beats the ${humanChoice}.`);
+            return logs.textContent = `You lose.. ${computerChoice} beats the ${humanChoice}.`;
         }
         else {
             humanScore = ++humanScore;
-            return console.log(`You WIN! ${humanChoice} beats the ${computerChoice}.`);
+            return logs.textContent = `You WIN! ${humanChoice} beats the ${computerChoice}.`;
         }
     }
 }
@@ -72,11 +72,18 @@ function capitalizeFirstLetter(str) {
     return str.at(0).toUpperCase() + str.slice(1);
 }
 
-let humanScore = 0;
+
 let computerScore = 0;
+let humanScore = 0;
+const humanScoreRef = document.querySelector(".humanScore");
+const computerScoreRef = document.querySelector(".computerScore");
+const logs = document.querySelector(".logs");
+
+/*
 function score() {
     return `You ${humanScore}-${computerScore} Computer`;
 }
+*/
 
 /*
 function playGame() {
@@ -121,7 +128,21 @@ container.addEventListener("click", (event) => {
     console.log(humanChoice);
 
     const computerChoice = getComputerChoice();
-    console.log(computerChoice)
+    console.log(computerChoice);
 
-    playRound(humanChoice, computerChoice);
+    if (humanScore < 5 && computerScore < 5) {
+        playRound(humanChoice, computerChoice);
+        if (humanScore > 4 || computerScore > 4) {
+            if (humanScore = 5) {
+                logs.textContent = "You win the game";
+            }
+            else {
+                logs.textContent = "You lose the game";
+            }
+        }
+    }
+    else {
+        //je nettoie les champs de logs et de score
+        playRound(humanChoice, computerChoice);
+    };
 });
