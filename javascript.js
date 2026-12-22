@@ -139,16 +139,19 @@ container.addEventListener("click", (event) => {
     if (humanScore < 5 && computerScore < 5) {
         playRound(humanChoice, computerChoice);
         if (humanScore > 4 || computerScore > 4) {
-            if (humanScore = 5) {
-                logs.textContent = "You win the game";
+            if (humanScore === 5) {
+                logs.textContent = "YOU WON THE GAME!";
             }
             else {
-                logs.textContent = "You lose the game";
+                logs.textContent = "You lost the game..";
             }
         }
     }
     else {
-        //je nettoie les champs de logs et de score
+        humanScore = 0;
+        computerScore = 0;
+        humanScoreRef.textContent = humanScore;
+        computerScoreRef.textContent = computerScore;
         playRound(humanChoice, computerChoice);
     };
 });
