@@ -131,10 +131,10 @@ function playGame() {
 const container = document.querySelector("#container");
 container.addEventListener("click", (event) => {
     const humanChoice = capitalizeFirstLetter(event.target.id);
-    console.log(humanChoice);
+    //console.log(humanChoice);
 
     const computerChoice = getComputerChoice();
-    console.log(computerChoice);
+    //console.log(computerChoice);
 
     if (humanScore < 5 && computerScore < 5) {
         playRound(humanChoice, computerChoice);
