@@ -39,30 +39,36 @@ function playRound(humanChoice, computerChoice) {
     else if (humanChoice === "Paper") {
         if (computerChoice === "Scissors") {
             computerScore = ++computerScore;
+            computerScoreRef.textContent = computerScore;
             return logs.textContent = `You lose.. ${computerChoice} beats the ${humanChoice}.`;
         }
         else {
             humanScore = ++humanScore;
+            humanScoreRef.textContent = humanScore;
             return logs.textContent = `You WIN! ${humanChoice} beats the ${computerChoice}.`;
         }
     }
     else if (humanChoice === "Rock") {
         if (computerChoice === "Paper") {
             computerScore = ++computerScore;
+            computerScoreRef.textContent = computerScore;
             return logs.textContent = `You lose.. ${computerChoice} beats the ${humanChoice}.`;
         }
         else {
             humanScore = ++humanScore;
+            humanScoreRef.textContent = humanScore;
             return logs.textContent = `You WIN! ${humanChoice} beats the ${computerChoice}.`;
         }
     }
     else if (humanChoice === "Scissors") {
         if (computerChoice === "Rock") {
             computerScore = ++computerScore;
+            computerScoreRef.textContent = computerScore;
             return logs.textContent = `You lose.. ${computerChoice} beats the ${humanChoice}.`;
         }
         else {
             humanScore = ++humanScore;
+            humanScoreRef.textContent = humanScore;
             return logs.textContent = `You WIN! ${humanChoice} beats the ${computerChoice}.`;
         }
     }
