@@ -128,7 +128,7 @@ function playGame() {
 }
 */
 
-const container = document.querySelector("#container");
+const container = document.querySelector("#buttonContainer");
 container.addEventListener("click", (event) => {
     const humanChoice = capitalizeFirstLetter(event.target.id);
     //console.log(humanChoice);
@@ -155,3 +155,14 @@ container.addEventListener("click", (event) => {
         playRound(humanChoice, computerChoice);
     };
 });
+
+
+const restartButton = document.querySelector(".restartButton");
+restartButton.addEventListener("click", (event) => {
+    humanScore = 0;
+    computerScore = 0;
+    humanScoreRef.textContent = humanScore;
+    computerScoreRef.textContent = computerScore;
+
+    logs.textContent = "...";
+})

@@ -1,0 +1,153 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+@font-face {
+    font-family: "ClashDisplay";
+    src: url("./fonts/ClashDisplay-Regular.otf");
+}
+
+@font-face {
+    font-family: "Satoshi";
+    src: url("./fonts/Satoshi-Regular.otf");
+}
+
+
+
+
+/* TITLE */
+#title {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+#title > * {
+    font-size: 35px;
+    font-weight: 700;
+    color: #F4F0EB;
+    font-family: "ClashDisplay";
+}
+
+
+/* Top & Background */
+body {
+    background-color: #1A1D46;
+}
+
+#top {
+    width: 100%;
+    height: 300px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    background-color: #3B3B5E;
+    border-top: solid 2px #D5B0B0;
+    border-bottom: solid 2px #D5B0B0;
+}
+
+
+
+/* BUTTONS */
+#buttonContainer {
+    display: flex;
+    width: 550px;
+    padding: 0px 20px;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    color: #1A1D46;
+    background-color: #D5B0B0;
+    font-weight: 700;
+    font-size: 20px;
+    font-family: "Satoshi";
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+
+    padding: 5px 35px;
+    flex: 1;
+
+}
+
+
+
+/* LOGS */
+#result {
+    color: #F4F0EB;
+
+    display: flex;
+    flex-direction: column;
+    width: 550px;
+    padding: 0px 20px;
+    gap: 10px;
+}
+
+.logs {
+    height: 40px;
+    margin: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #1A1D46;
+    border-radius: 4px;
+    border: solid 1px #D5B0B0;
+    font-family: "Satoshi";
+}
+
+
+
+/* SCORE */
+.scoreContainer {
+    font-size: 35px;
+    font-family: "ClashDisplay";
+
+    display: flex;
+}
+
+.scoreContainer > * {
+    flex: 1;
+}
+
+.humanScore,
+.computerScore {
+    width: 30px;
+    text-align: center;
+}
+
+.score {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    font-weight: 700;
+
+}
+
+#you {
+    text-align: right;
+}
+
+
+/* RESTART BUTTON */
+.restartButton {
+    color: #1A1D46;
+    background-color: #d36767;
+    font-weight: 700;
+    font-size: 17px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+
+    padding: 5px 20px;
+}

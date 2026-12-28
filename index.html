@@ -3,20 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preload" href="./fonts/ClashDisplay-Regular.otf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="./fonts/Satoshi-Regular.otf" as="font" type="font/ttf" crossorigin>
+    <title>Neyzz's Game</title>
 </head>
 <body>
 
-    <div id="container">
-        <button id="rock">Rock</button>
-        <button id="paper">Paper</button>
-        <button id="scissors">Scissors</button>
+    <div id="title">
+        <div>Welcome to Neyzz's Game !</div>
+    </div>
+    <div id="top">
+        <div id="buttonContainer">
+            <button id="rock">Rock</button>
+            <button id="paper">Paper</button>
+            <button id="scissors">Scissors</button>
+        </div>
+
+        <div id="result">
+            <div class="scoreContainer">
+                <div id="you">You</div>
+                <div class="score">
+                    <div class="humanScore">0</div>
+                    <div>-</div>
+                    <div class="computerScore">0</div>
+                </div>
+                <div id="ai">AI</div>
+            </div>
+            <p class="logs">...</p>
+        </div>
+        <div id="restart">
+            <button class="restartButton">Restart Game</button>
+        </div>
     </div>
 
-    <div id="result">
-        <p>You <span class="humanScore">0</span> - <span class="computerScore">0</span> Computer</p>
-        <p class="logs"></p>
-    </div>
 
 
     <script src="./javascript.js"></script>
